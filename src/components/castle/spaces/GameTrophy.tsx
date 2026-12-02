@@ -1,5 +1,5 @@
 // 종목별 트로피 (public/castle/trophies.glb, Blender 원본: 저장소 밖 assets/castle/trophies.blend · trophies.py).
-// 종목 트로피 9종(trophy_{slug})과 전당 맨 안쪽의 대표 트로피(trophy_grand)가 들어 있다. 금속 재질(tr_metal)만 메달 색으로 바꾸고 받침 재질(tr_dark)은 그대로 둔다.
+// 종목 트로피 9종(trophy_{slug}), 본상 마이크(trophy_award), 전당 맨 안쪽의 대표 트로피(trophy_grand)가 들어 있다. 금속 재질(tr_metal)만 메달 색으로 바꾸고 받침 재질(tr_dark)은 그대로 둔다.
 // 높이 약 1m, 원점 = 바닥 가운데. 실제 게임의 로고·공식 트로피를 본뜨지 않은 일반 사물이다.
 import { useMemo } from 'react';
 import { useGLTF } from '@react-three/drei';
@@ -19,6 +19,7 @@ const MODEL_BY_CATEGORY: Record<string, string> = {
   기타: 'etc',
   피파: 'fifa',
   러스트: 'rust',
+  본상: 'award',
 };
 
 const MEDAL_METAL: Record<Medal, { color: string; emissive: string }> = {
@@ -39,6 +40,18 @@ export function trophyModelOf(category: string): string {
   return MODEL_BY_CATEGORY[category.trim()] ?? 'etc';
 }
 
+/** 본상 마이크의 크리스털 요크: 실시간 굴절 대신 반투명 + 은은한 샴페인빛 */
+const CRYSTAL = new THREE.MeshPhysicalMaterial({
+  color: '#fff1dc',
+  emissive: '#a0784a',
+  emissiveIntensity: 0.25,
+  roughness: 0.05,
+  metalness: 0,
+  transparent: true,
+  opacity: 0.4,
+  depthWrite: false,
+});
+
 /** 재질이 둘이라 GLTF에서는 트로피 하나가 그룹(메시 2개)으로 들어온다. 메시 하나여도 같은 목록으로 다룬다 */
 function partsOf(node: THREE.Object3D | undefined): THREE.Mesh[] {
   if (!node) return [];
@@ -54,7 +67,7 @@ export default function GameTrophy({ category, medal, position, scale = 1 }: { c
     () =>
       partsOf(node).map((m) => {
         const mat = m.material as THREE.Material;
-        return { geometry: m.geometry, material: mat.name.startsWith('tr_metal') ? METALS[medal] : mat };
+        return { geometry: m.geometry, material: mat.name.startsWith('tr_metal') ? METALS[medal] : mat.name.startsWith('tr_crystal') ? CRYSTAL : mat };
       }),
     [node, medal],
   );
