@@ -107,7 +107,6 @@ export default function FanArtPage() {
       <header className="fanart-hero">
         <span className="fanart-hero-eyebrow">Fan Art Gallery</span>
         <h1 className="fanart-hero-title">팬아트</h1>
-        <p className="fanart-hero-sub">꾸한성 멤버들의 팬아트</p>
       </header>
 
       <MemberFilterRail

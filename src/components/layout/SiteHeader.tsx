@@ -13,6 +13,7 @@ const moreNavigation = [
   { to: '/contents', label: 'CONTENTS' },
   { to: '/history', label: 'HISTORY' },
   { to: '/notice', label: 'NOTICE' },
+  { to: '/game', label: 'GAME' },
 ];
 
 const mobileNavigation = [
@@ -23,6 +24,7 @@ const mobileNavigation = [
   { to: '/calendar', label: 'CALENDAR' },
   { to: '/history', label: 'HISTORY' },
   { to: '/notice', label: 'NOTICE' },
+  { to: '/game', label: 'GAME' },
 ];
 
 export default function SiteHeader() {
