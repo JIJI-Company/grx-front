@@ -512,6 +512,13 @@
     0 0 80px rgba(255, 26, 74, 0.2);
 }
 
+/* 폰: 2배 넘게 커지는 전체 화면 배경에 필터까지 걸면 매 프레임 큰 텍스처를 다시 그려 메모리가 튄다 */
+@media (max-width: 768px), (pointer: coarse) {
+  .castleBg {
+    filter: none;
+  }
+}
+
 @media (max-width: 768px) {
   .content h1 {
     font-size: 4.5rem;

@@ -39,8 +39,14 @@ const DROP_LINES = Array.from({ length: 24 }, (_, index) => ({
   height: `${90 + ((index * 23) % 210)}px`,
 }));
 
+/** 폰·터치 기기: 떨어지는 연출의 3D 방 레이어(카메라 앞을 지나며 화면 수십 배로 커진다)가
+ *  iOS Safari 메모리를 넘겨 '문제가 반복적으로 발생했습니다'로 페이지가 죽는다. 방은 빼고 까마귀·속도선도 줄인다 */
+const isLiteDevice = () =>
+  typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+
 export default function IntroGate() {
   const gateRef = useRef<HTMLDivElement | null>(null);
+
   const [isActive, setIsActive] = useState(true);
 
   useEffect(() => {
@@ -151,12 +157,16 @@ export default function IntroGate() {
 }
 
 function InfiniteCastleScene() {
+  const [lite] = useState(isLiteDevice);
+  const rooms = lite ? [] : ROOM_LAYERS;
+  const crows = lite ? INTRO_CROWS.slice(0, 3) : INTRO_CROWS;
+  const lines = lite ? DROP_LINES.slice(0, 10) : DROP_LINES;
   return (
     <div className={styles.scene} aria-hidden="true">
       <div className={styles.castleBg} data-intro-bg />
       <div className={styles.viewport}>
         <div className={styles.world} data-intro-world>
-          {ROOM_LAYERS.map((room) => (
+          {rooms.map((room) => (
             <div
               className={styles.roomLayer}
               data-intro-room
@@ -187,7 +197,7 @@ function InfiniteCastleScene() {
       <div className={styles.vignette} />
       <div className={styles.horizon} data-intro-horizon />
       <div className={styles.crows}>
-        {INTRO_CROWS.map((crow) => (
+        {crows.map((crow) => (
           <span
             className={styles.crow}
             data-intro-crow
@@ -205,7 +215,7 @@ function InfiniteCastleScene() {
         ))}
       </div>
       <div className={styles.dropLines}>
-        {DROP_LINES.map((line) => (
+        {lines.map((line) => (
           <span
             className={styles.dropLine}
             data-intro-line

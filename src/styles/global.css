@@ -518,7 +518,8 @@ body.hide-site-header #main-app {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* 폰에서는 써지고 사라지는 연출을 돌리지 않고 숨긴다 (얼굴을 가리지 않게, 메모리 부담도 줄인다) */
+@media (prefers-reduced-motion: reduce), (max-width: 768px), (pointer: coarse) {
   .hero h1.hero-write {
     animation: none;
     opacity: 0;
