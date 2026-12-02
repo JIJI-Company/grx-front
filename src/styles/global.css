@@ -444,21 +444,32 @@ body.hide-site-header #main-app {
 }
 
 .hero-bg {
-  @apply absolute bg-cover bg-center;
-  top: -5%;
-  left: -5%;
-  width: 110%;
-  height: 110%;
+  /* 그림 위쪽의 '꾸한성' 글씨가 잘리지 않게 위에 맞추고, 확대(110%) 없이 화면에 꽉 채운다 */
+  @apply absolute inset-0 bg-cover;
+  background-position: center top;
   background-image: url('/img/gg_title.webp');
   filter: brightness(0.96) saturate(1.04) contrast(1.01);
 }
 
 .hero-content-wrap {
-  @apply relative z-[10] flex flex-col items-center px-4;
+  /* 그림 아래 가운데(가운데 캐릭터의 검은 코트 위)에 작게. 얼굴을 가리지 않게 EXPLORE 바로 위에 둔다 */
+  @apply absolute bottom-[150px] left-1/2 z-[10] flex -translate-x-1/2 flex-col items-center px-4;
+  width: max-content;
+  max-width: 92vw;
+}
+
+/* 글자 뒤로만 좁게 어둡게 깔아 읽히게 한다 (양옆 캐릭터 얼굴은 어두워지지 않게) */
+.hero-content-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -28px -60px;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgb(5 0 2 / 72%) 0%, rgb(5 0 2 / 45%) 45%, transparent 72%);
+  filter: blur(4px);
 }
 
 .hero-label {
-  @apply mb-[30px] font-display text-[0.85rem] font-bold tracking-[0.8rem] text-ruby-500 uppercase;
+  @apply mb-3 font-display text-[0.8rem] font-bold tracking-[0.8rem] text-ruby-500 uppercase;
 }
 
 .hero h1 {
@@ -471,8 +482,51 @@ body.hide-site-header #main-app {
   -webkit-text-fill-color: transparent;
 }
 
+.hero h1.hero-write {
+  /* 히어로 화면 정가운데에 띄운다 */
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: hero-write 4.2s cubic-bezier(0.6, 0, 0.3, 1) 0.4s both;
+}
+
+/* 왼→오로 써 내려가듯 드러남(1.6s) → 잠시 머묾 → 위로 흩어지며 사라져 얼굴이 보인다 */
+@keyframes hero-write {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 1;
+    filter: drop-shadow(0 0 40px rgb(255 26 74 / 60%)) blur(2px);
+  }
+  38% {
+    clip-path: inset(0 0 0 0);
+    filter: drop-shadow(0 0 40px rgb(255 26 74 / 60%)) blur(0);
+  }
+  70% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+    transform: translateY(-24px);
+    filter: drop-shadow(0 0 60px rgb(255 26 74 / 0%)) blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1.hero-write {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 .hero p {
-  @apply mt-[50px] text-[0.85rem] font-medium tracking-[0.28rem] text-[#ccc] uppercase sm:text-[1.1rem] sm:tracking-[0.4rem];
+  @apply mt-0 text-[0.7rem] font-medium tracking-[0.18rem] whitespace-nowrap text-[#ccc] uppercase sm:text-[1.1rem] sm:tracking-[0.4rem];
   text-shadow: 0 0 15px rgb(0 0 0 / 80%);
 }
 
