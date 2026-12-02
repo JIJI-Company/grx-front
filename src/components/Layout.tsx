@@ -65,10 +65,12 @@ export default function Layout() {
     const usesCastleBackground = CASTLE_BACKGROUND_ROUTES.has(pathname);
     document.body.classList.toggle('castle-background-route', usesCastleBackground);
     document.body.classList.toggle('fanart-background-route', pathname === '/fanart');
+    document.body.classList.toggle('game-background-route', pathname === '/game');
 
     return () => {
       document.body.classList.remove('castle-background-route');
       document.body.classList.remove('fanart-background-route');
+      document.body.classList.remove('game-background-route');
     };
   }, [pathname]);
 

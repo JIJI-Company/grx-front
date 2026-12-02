@@ -12,6 +12,7 @@ import LikaPage from './pages/LikaPage';
 import MaintenancePage from './pages/MaintenancePage';
 import FanArtPage from './pages/FanArtPage';
 import AdminFanArtPage from './pages/AdminFanArtPage';
+import GamePage from './pages/GamePage';
 
 export const router = createBrowserRouter([
   {
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
       { path: 'contents', element: <ContentsPage /> },
       { path: 'history', element: <HistoryPage /> },
       { path: 'fanart', element: <FanArtPage /> },
+      { path: 'game', element: <GamePage /> },
       { path: 'admin/fanart', element: <AdminFanArtPage /> },
       //{ path: 'times', element: <TimesPage /> },
       //{ path: 'lika', element: <LikaPage /> },
