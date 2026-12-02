@@ -68,10 +68,10 @@ export function toWorld(axis: MoveAxis, yaw: number): MoveAxis {
   return { x: axis.x * c + axis.z * s, z: -axis.x * s + axis.z * c, run: axis.run };
 }
 
-/** 마우스(포인터 락) 픽셀당 회전(rad) */
-export const MOUSE_SENSITIVITY = 0.0022;
-/** 모바일 드래그 픽셀당 회전(rad) */
-export const TOUCH_SENSITIVITY = 0.005;
+/** 마우스(포인터 락) 픽셀당 회전(rad). 감도 배율 1 기준 (예전 0.0022에서 30% 낮춤) */
+export const MOUSE_SENSITIVITY = 0.00154;
+/** 모바일 드래그 픽셀당 회전(rad). 감도 배율 1 기준 (예전 0.005에서 30% 낮춤) */
+export const TOUCH_SENSITIVITY = 0.0035;
 const PITCH_LIMIT = 1.2;
 
 /** 1인칭 시점 회전. 화면이 매 프레임 읽는다 */

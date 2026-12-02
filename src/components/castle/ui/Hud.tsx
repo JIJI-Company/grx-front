@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { clearEntry } from '../../../castle/entry';
 import { FLOORS, type FloorDef } from '../../../castle/floors';
 import type { FloorId } from '../../../castle/protocol';
-import type { CameraView } from '../../../castle/view';
+import { LOOK_SPEED, type CameraView } from '../../../castle/view';
 import { viewLabel } from '../castlePresentation';
 
 interface HudProps {
@@ -18,6 +18,9 @@ interface HudProps {
   notice: string | null;
   view: CameraView;
   onToggleView: () => void;
+  /** 시점 회전 감도 배율 */
+  lookSpeed: number;
+  onLookSpeed: (v: number) => void;
   /** 1인칭인데 아직 마우스가 잠기지 않았으면 클릭 안내 */
   lookHint: boolean;
 }
@@ -26,6 +29,27 @@ const Diamond = ({ className = '' }: { className?: string }) => <span aria-hidde
 
 const SHADOW = '[text-shadow:0_0_6px_#000,0_0_2px_#000]';
 const ROUND = 'focus-ring grid size-10 place-items-center rounded-full border border-gold-400/40 bg-castle-950/70 text-ink-200 backdrop-blur-sm transition active:scale-95';
+
+/** 시점 회전 감도 슬라이더. 마우스로 놓으면 포커스를 풀어 방향키가 다시 이동에 쓰이게 한다 */
+function LookSpeedSlider({ value, onChange, className = '' }: { value: number; onChange: (v: number) => void; className?: string }) {
+  return (
+    <label className={`flex items-center gap-2 text-[13px] tracking-[0.2em] text-ink-300 ${className}`}>
+      감도
+      <input
+        type="range"
+        min={LOOK_SPEED.min}
+        max={LOOK_SPEED.max}
+        step={LOOK_SPEED.step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        onPointerUp={(e) => e.currentTarget.blur()}
+        aria-label="시점 회전 감도"
+        className="focus-ring w-24 accent-gold-400"
+      />
+      <span className="w-7 font-sans text-[11px] tracking-normal text-gold-400/80">{value.toFixed(1)}</span>
+    </label>
+  );
+}
 
 /** 모바일: 지금 층 이름 + 펼치는 층 목록 */
 function MobileFloorPicker({ floor, onPickFloor }: { floor: FloorDef; onPickFloor: (to: FloorId) => void }) {
@@ -79,7 +103,7 @@ function MobileFloorPicker({ floor, onPickFloor }: { floor: FloorDef; onPickFloo
   );
 }
 
-export default function Hud({ floor, onPickFloor, population, connection, notice, view, onToggleView, lookHint }: HudProps) {
+export default function Hud({ floor, onPickFloor, population, connection, notice, view, onToggleView, lookSpeed, onLookSpeed, lookHint }: HudProps) {
   return (
     <>
       <div className={`pointer-events-none absolute top-5 left-4 transition duration-700 ease-castle starting:-translate-x-2 starting:opacity-0 sm:top-7 sm:left-8 ${SHADOW}`}>
@@ -111,6 +135,7 @@ export default function Hud({ floor, onPickFloor, population, connection, notice
         {notice && <p className="mt-1 text-[13px] text-ink-400">{notice}</p>}
       </div>
       {/* 모바일: 둥근 아이콘 버튼 (시점 · 나가기) */}
+      <LookSpeedSlider value={lookSpeed} onChange={onLookSpeed} className={`absolute top-[72px] right-4 sm:hidden ${SHADOW}`} />
       <div className="absolute top-5 right-4 flex gap-2.5 transition duration-700 ease-castle starting:translate-x-2 starting:opacity-0 sm:hidden">
         <button type="button" onClick={onToggleView} aria-label={`시점 전환, 지금 ${viewLabel(view)}`} className={`${ROUND} relative`}>
           <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -128,6 +153,7 @@ export default function Hud({ floor, onPickFloor, population, connection, notice
         </Link>
       </div>
       <div className={`absolute top-7 right-8 flex items-center gap-6 transition duration-700 ease-castle starting:translate-x-2 starting:opacity-0 max-sm:hidden ${SHADOW}`}>
+        <LookSpeedSlider value={lookSpeed} onChange={onLookSpeed} />
         <button
           type="button"
           onClick={onToggleView}
