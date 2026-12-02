@@ -13,7 +13,7 @@ import { castleSound } from '../../castle/sound';
 import { useCastleStore } from '../../castle/store';
 import { effectiveKind, transitionEndMs, transitionPlan, transitionRoute, type ActiveTransition, type TransitionKind } from '../../castle/transition';
 import { allLampsOn } from '../../castle/reveal';
-import { loadView, saveView, type CameraView } from '../../castle/view';
+import { loadLookSpeed, loadView, saveLookSpeed, saveView, type CameraView } from '../../castle/view';
 import { useMembers } from '../../hooks/useMembers';
 import { hallEndZ } from './spaces/historyHallPresentation';
 import { useHallData } from './spaces/useHallData';
@@ -70,6 +70,14 @@ export default function CastleGame({ session, statues, statuesError }: CastleGam
   const [inspecting, setInspecting] = useState(false);
   const [view, setView] = useState<CameraView>(loadView);
   const [locked, setLocked] = useState(false);
+  const [lookSpeed, setLookSpeed] = useState(loadLookSpeed);
+  // 포인터 락 mousemove 리스너가 다시 걸리지 않게 ref로 읽는다
+  const lookSpeedRef = useRef(lookSpeed);
+  lookSpeedRef.current = lookSpeed;
+  const changeLookSpeed = useCallback((v: number) => {
+    saveLookSpeed(v);
+    setLookSpeed(v);
+  }, []);
   const coarse = useMemo(() => window.matchMedia('(pointer: coarse)').matches, []);
   const reducedMotion = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
   const spaceRef = useRef<HTMLDivElement>(null);
@@ -231,7 +239,7 @@ export default function CastleGame({ session, statues, statuesError }: CastleGam
   const dragMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
-    turnView(e.clientX - d.x, e.clientY - d.y, MOUSE_SENSITIVITY * 1.4);
+    turnView(e.clientX - d.x, e.clientY - d.y, MOUSE_SENSITIVITY * 1.4 * lookSpeed);
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
   };
   const dragEnd = () => (drag.current = null);
@@ -301,7 +309,7 @@ export default function CastleGame({ session, statues, statuesError }: CastleGam
   useEffect(() => {
     const change = () => setLocked(!!document.pointerLockElement);
     const move = (e: MouseEvent) => {
-      if (document.pointerLockElement) session.look.turn(e.movementX, e.movementY, MOUSE_SENSITIVITY);
+      if (document.pointerLockElement) session.look.turn(e.movementX, e.movementY, MOUSE_SENSITIVITY * lookSpeedRef.current);
     };
     document.addEventListener('pointerlockchange', change);
     document.addEventListener('mousemove', move);
@@ -360,7 +368,7 @@ export default function CastleGame({ session, statues, statuesError }: CastleGam
           <CastleCanvas session={session} floor={floor} statues={placed} onTrigger={onTrigger} onNear={onNear} view={view} inspect={inspect} fx={fx} hall={hall} plaza={plaza} gallery={gallery} />
         </div>
       </FloorTransition>
-      <LookPad onTurn={(dx, dy) => turnView(dx, dy, TOUCH_SENSITIVITY)} />
+      <LookPad onTurn={(dx, dy) => turnView(dx, dy, TOUCH_SENSITIVITY * lookSpeed)} />
       <Hud
         floor={floor}
         onPickFloor={pickFloor}
@@ -369,6 +377,8 @@ export default function CastleGame({ session, statues, statuesError }: CastleGam
         notice={problemLabel(store.problem) ?? (statuesError ? '석상 정보를 불러오지 못했습니다' : null)}
         view={view}
         onToggleView={toggleView}
+        lookSpeed={lookSpeed}
+        onLookSpeed={changeLookSpeed}
         lookHint={view === 'first' && !locked && !coarse && !infoMember && !inspecting}
       />
       {atBoard && (
