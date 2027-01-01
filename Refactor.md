@@ -13,6 +13,39 @@
 
 ---
 
+## v3.5.0 - 2027-01-01
+
+### 목표
+
+- 사이트에 들어오면 꾸한성 유튜브 플레이리스트를 무작위로 계속 재생하는 CD 모양 BGM 플레이어를 넣는다.
+
+### 변경 사항
+
+- `Layout.tsx`에 한 번 마운트해 페이지를 옮겨도 음악이 이어진다. `/castle`은 Layout 밖이라 플레이어가 없다.
+- `bgmQueue.ts`: 셔플 큐(순수 함수). 한 바퀴를 다 돌면 다시 섞고, 바퀴가 바뀔 때 같은 곡이 이어지지 않는다. 재생할 수 없는 곡은 건너뛰고 전부 실패하면 멈춘다.
+- `youtubePlayer.ts`: YouTube IFrame Player API 로드와 재생 제어. 소리 있는 자동재생이 막히면 첫 클릭·키 입력에서 시작하고, 사용자가 직접 멈추면 다시 켜지 않는다.
+- `bgmSound.ts`: 볼륨(기본 30)·음소거를 localStorage `bgm.sound`에 저장.
+- `bgmPosition.ts`: CD를 끌어 옮긴 위치를 localStorage `bgm.position`에 저장. 화면 밖·헤더 밑으로는 CSS가 막고, 펼칠 때 자리가 모자라면 패널이 화면 안으로 들어온다.
+- `BgmPlayer.tsx`: 오른쪽 아래 CD(재생 중에만 회전), 펼치면 영상·곡 제목·이전/재생/다음·볼륨. 접어도 iframe은 유지하고 `visibility`로만 숨긴다.
+
+### 변경 파일
+
+- `src/components/bgm/`(신규): `BgmPlayer.tsx`, `youtubePlayer.ts`, `bgmQueue.ts`, `bgmSound.ts`, `bgmPosition.ts`
+- `src/components/Layout.tsx`, `src/styles/global.css`
+
+### Verification
+
+- `npm run build`: PASS.
+- 큐 로직 임시 스크립트(곡 수 1~7, 무작위 실패 4,000회): PASS.
+- 헤드리스 Chrome: 자동재생 차단 뒤 첫 클릭 시작, 첫 클릭이 재생 버튼일 때, 일시정지 유지, 이전/다음, 재생 불가 곡 건너뛰기·전부 실패 시 정지, 페이지 이동 중 재생 유지, `/castle` 왕복, 375·320px와 가로 667x375 배치 확인.
+- 앱 내 브라우저: 1분 넘게 연속 재생, 곡 끝에서 다음 곡 자동 전환, 이전/다음·일시정지·볼륨·음소거 확인.
+
+### 미검증 항목
+
+- 실제 스피커 소리, Safari·iOS·Android 실기기. iOS는 웹에서 볼륨을 바꿀 수 없어 슬라이더가 듣지 않을 수 있다(음소거는 가능).
+
+---
+
 ## v3.4.1 - 2026-11-13
 
 ### 목표

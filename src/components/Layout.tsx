@@ -6,6 +6,7 @@ import { trackPageView } from '../utils/analytics';
 import SiteBackground from './layout/SiteBackground';
 import SiteHeader from './layout/SiteHeader';
 import SiteFooter from './layout/SiteFooter';
+import BgmPlayer from './bgm/BgmPlayer';
 
 const CASTLE_BACKGROUND_ROUTES = new Set([
   '/members',
@@ -83,6 +84,7 @@ export default function Layout() {
       </main>
       {/* /members는 ScrollSmoother 고정 래퍼 밖이라 푸터가 보이지 않아, 푸터 없는 페이지로 확정 */}
       {pathname !== '/members' && <SiteFooter />}
+      <BgmPlayer />
     </>
   );
 }
