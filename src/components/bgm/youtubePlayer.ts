@@ -106,9 +106,10 @@ export function createBgmPlayer(
 
   const applySound = () => {
     if (!player || !isReady) return;
-    player.setVolume(sound.volume);
-    if (sound.muted) player.mute();
+    // unMute()는 볼륨을 5 이상으로 올려 버리므로 0이면 음소거하고, 아니면 음소거를 푼 뒤에 볼륨을 정한다
+    if (sound.muted || sound.volume === 0) player.mute();
     else player.unMute();
+    player.setVolume(sound.volume);
   };
 
   // 브라우저가 자동재생을 막으면 첫 제스처에서 시작한다. 실제로 재생될 때까지 듣는다

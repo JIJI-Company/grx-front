@@ -24,7 +24,7 @@
 - `Layout.tsx`에 한 번 마운트해 페이지를 옮겨도 음악이 이어진다. `/castle`은 Layout 밖이라 플레이어가 없다.
 - `bgmQueue.ts`: 셔플 큐(순수 함수). 한 바퀴를 다 돌면 다시 섞고, 바퀴가 바뀔 때 같은 곡이 이어지지 않는다. 재생할 수 없는 곡은 건너뛰고 전부 실패하면 멈춘다.
 - `youtubePlayer.ts`: YouTube IFrame Player API 로드와 재생 제어. 소리 있는 자동재생이 막히면 첫 클릭·키 입력에서 시작하고, 사용자가 직접 멈추면 다시 켜지 않는다.
-- `bgmSound.ts`: 볼륨(기본 30)·음소거를 localStorage `bgm.sound`에 저장.
+- `bgmSound.ts`: 볼륨(기본 20)·음소거를 localStorage `bgm.sound`에 저장.
 - `bgmPosition.ts`: CD를 끌어 옮긴 위치를 localStorage `bgm.position`에 저장. 화면 밖·헤더 밑으로는 CSS가 막고, 펼칠 때 자리가 모자라면 패널이 화면 안으로 들어온다.
 - `BgmPlayer.tsx`: 오른쪽 아래 CD(재생 중에만 회전), 펼치면 영상·곡 제목·이전/재생/다음·볼륨. 접어도 iframe은 유지하고 `visibility`로만 숨긴다.
 

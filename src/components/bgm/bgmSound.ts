@@ -5,7 +5,7 @@ export interface BgmSound {
 }
 
 const KEY = 'bgm.sound';
-export const DEFAULT_SOUND: BgmSound = { volume: 30, muted: false };
+export const DEFAULT_SOUND: BgmSound = { volume: 20, muted: false };
 
 export function loadSound(): BgmSound {
   try {
