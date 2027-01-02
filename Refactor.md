@@ -26,6 +26,7 @@
 - `youtubePlayer.ts`: YouTube IFrame Player API 로드와 재생 제어. 소리 있는 자동재생이 막히면 첫 클릭·키 입력에서 시작하고, 사용자가 직접 멈추면 다시 켜지 않는다.
 - `bgmSound.ts`: 볼륨(기본 20)·음소거를 localStorage `bgm.sound`에 저장.
 - `bgmPosition.ts`: CD를 끌어 옮긴 위치를 localStorage `bgm.position`에 저장. 화면 밖·헤더 밑으로는 CSS가 막고, 펼칠 때 자리가 모자라면 패널이 화면 안으로 들어온다.
+- 첫 방문 안내 말풍선: CD를 눌러 보거나 옮긴 적이 없으면 옆에 12초 동안 보인다(`bgm.opened`).
 - `BgmPlayer.tsx`: 오른쪽 아래 CD(재생 중에만 회전), 펼치면 영상·곡 제목·이전/재생/다음·볼륨. 접어도 iframe은 유지하고 `visibility`로만 숨긴다.
 
 ### 변경 파일

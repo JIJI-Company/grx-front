@@ -5100,6 +5100,63 @@ body.hide-site-header #main-app {
   filter: drop-shadow(0 4px 12px rgb(0 0 0 / 0.6));
 }
 
+/* 처음 온 사람에게 CD가 무엇인지 알려 주는 말풍선. 12초 뒤 사라진다 */
+.bgm-hint {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--disc) + 0.75rem);
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid --alpha(var(--color-ruby-500) / 70%);
+  border-radius: var(--radius-panel);
+  background: --alpha(var(--color-castle-850) / 95%);
+  box-shadow: var(--shadow-ruby);
+  color: var(--color-ink-200);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: 0 -50%;
+  animation: bgm-hint 12s forwards;
+
+  strong {
+    color: #fff;
+    font-size: 0.8125rem;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -0.3125rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid --alpha(var(--color-ruby-500) / 70%);
+    border-width: 1px 1px 0 0;
+    background: var(--color-castle-850);
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+
+/* 홈 인트로에 가려진 동안에는 시간을 세지 않는다 */
+body:has(#intro-gate) .bgm-hint {
+  animation-play-state: paused;
+}
+
+@keyframes bgm-hint {
+  0%,
+  100% {
+    visibility: hidden;
+    opacity: 0;
+  }
+  4%,
+  94% {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
 /* 가운데 구멍은 마스크로 뚫는다 */
 .bgm-disc__body {
   position: absolute;

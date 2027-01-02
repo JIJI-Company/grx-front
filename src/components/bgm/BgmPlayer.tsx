@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
-import { loadPosition, savePosition, type BgmPosition } from './bgmPosition';
+import { loadOpened, loadPosition, saveOpened, savePosition, type BgmPosition } from './bgmPosition';
 import { DEFAULT_SOUND, loadSound, saveSound } from './bgmSound';
 import { createBgmPlayer, INITIAL_STATE, TRANSPORT_ATTR, type BgmController } from './youtubePlayer';
 
@@ -36,6 +36,7 @@ export default function BgmPlayer() {
   const [sound, setSound] = useState(loadSound);
   const [isOpen, setIsOpen] = useState(false);
   const [position, setPosition] = useState(loadPosition);
+  const [wasOpened, setWasOpened] = useState(loadOpened);
   const { trackId, isPlaying, failed } = state;
   const isSilent = sound.muted || sound.volume === 0;
   const isDisabled = !trackId || failed;
@@ -102,6 +103,8 @@ export default function BgmPlayer() {
     // 끌어다 놓을 때 따라오는 클릭은 무시한다 (키보드 클릭은 detail이 0)
     if (wasDraggedRef.current && event.detail !== 0) return;
     setIsOpen(!isOpen);
+    setWasOpened(true);
+    saveOpened();
   };
 
   const title = failed ? '재생할 수 있는 곡이 없어요' : state.title || '꾸한성 플레이리스트';
@@ -150,6 +153,13 @@ export default function BgmPlayer() {
           </div>
         </div>
       </div>
+      {/* CD를 눌러 보거나 옮긴 적이 없는 사람에게만 잠깐 보인다 */}
+      {!wasOpened && !position && !isDisabled && (
+        <p className="bgm-hint">
+          <strong>{isPlaying ? '♪ BGM 재생 중' : '♪ BGM 듣기'}</strong>
+          CD를 눌러보세요
+        </p>
+      )}
       <button
         ref={discRef}
         type="button"

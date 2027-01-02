@@ -1,7 +1,7 @@
 import { createQueue, currentTrack, nextTrack, previousTrack, type BgmQueue } from './bgmQueue';
 import type { BgmSound } from './bgmSound';
 
-const PLAYLIST_ID = 'PLGm0JO-NLLSU';
+const PLAYLIST_ID = 'PLNBV3MpcAGWE';
 const API_SRC = 'https://www.youtube.com/iframe_api';
 /** 이 속성이 있는 영역(재생·이전·다음 버튼)의 입력은 자동 시작 제스처로 치지 않는다. 버튼이 직접 처리한다 */
 export const TRANSPORT_ATTR = 'data-bgm-transport';
